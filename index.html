@@ -11,10 +11,10 @@
     --text:#2E3A42; --muted:#8AA0AC; --line:#E3EFF5;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  body{margin:0; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:var(--text); background:var(--bg);}
-  .wrap{max-width:480px; margin:0 auto; padding:16px 14px 110px;}
-  h1.date{font-size:26px; margin:4px 0 10px; font-weight:800; color:#1F2A31;}
-  .card{background:var(--card); border-radius:24px; padding:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(91,157,196,.08);}
+  body{margin:0; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:var(--text); background:var(--bg); font-size:14px; line-height:1.55;}
+  .wrap{max-width:480px; margin:0 auto; padding:12px 12px 104px;}
+  h1.date{font-size:26px; margin:2px 0 8px; font-weight:800; color:#1F2A31;}
+  .card{background:var(--card); border-radius:24px; padding:14px; margin-bottom:10px; box-shadow:0 2px 10px rgba(91,157,196,.08);}
   .pill{transition:transform .15s;} .pill:active{transform:scale(.94);}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   @keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-22px) rotate(-2deg)}70%{transform:translateY(0)}85%{transform:translateY(-8px)}100%{transform:translateY(0)}}
@@ -53,9 +53,78 @@
   .dateband{background:var(--bg); border-radius:12px; padding:6px 10px; font-weight:800; font-size:13px; margin:12px 0 6px;}
   .bluecard{background:#7FB8D8; color:#fff; border-radius:24px; padding:18px; margin-bottom:14px;}
   .bluecard .big{color:#fff;}
-  .nav{position:fixed; left:50%; transform:translateX(-50%); bottom:16px; background:#fff; border-radius:999px; box-shadow:0 4px 20px rgba(58,74,84,.16); display:flex; padding:6px; gap:2px; z-index:10;}
-  .nav button{border:none; background:transparent; border-radius:999px; padding:9px 16px; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; font-family:inherit;}
-  .nav button.on{background:var(--sky); color:#fff;}
+  .nav{position:fixed; left:50%; transform:translateX(-50%); bottom:14px; background:#fff; border-radius:999px; box-shadow:0 4px 20px rgba(58,74,84,.16); display:flex; padding:6px 8px; gap:2px; z-index:10;}
+  .nav button{border:none; background:transparent; border-radius:999px; width:52px; height:40px; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;}
+  .nav button.on{background:#EDF1F3;}
+  .nav button svg{display:block;}
+  .seg-money{background:#DCEBF3;}
+  .seg-money button.on{background:#fff; color:var(--sky-dark); box-shadow:0 1px 4px rgba(91,157,196,.18);}
+  .statgrid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;}
+  .statbox{background:#EFF6FA; border-radius:12px; padding:7px 10px; font-size:12px; color:var(--muted);}
+  .statbox b{display:block; color:var(--text); font-size:14px;}
+  /* おへやシーン */
+  .topbar{display:flex; align-items:center; justify-content:space-between; background:#E7E0D8; border-radius:24px 24px 0 0; padding:8px 12px; margin:-14px -14px 0;}
+  .circlebtn{width:38px; height:38px; border-radius:50%; background:#fff; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.06); font-size:15px; color:var(--text);}
+  .scene{position:relative; height:248px; border-radius:0 0 24px 24px; overflow:hidden; background:linear-gradient(180deg,#FBF6EE 0%,#F6EEE3 62%,#EFE4D4 62.2%,#F3E9DA 100%);}
+  .bed{position:absolute; left:10px; bottom:34px; width:104px; height:74px;}
+  .bed .head{position:absolute; left:0; top:0; width:20px; height:58px; background:#F3CBD8; border-radius:10px 4px 4px 10px;}
+  .bed .mat{position:absolute; left:14px; top:26px; width:90px; height:34px; background:#FFF9F4; border-radius:8px; box-shadow:inset 0 -6px 0 #F6E3EC;}
+  .bed .pillow{position:absolute; left:20px; top:20px; width:34px; height:16px; background:#fff; border-radius:8px;}
+  .bed .leg{position:absolute; bottom:-6px; width:6px; height:10px; background:#E8B7C7; border-radius:3px;}
+  .desk{position:absolute; right:12px; bottom:52px; width:118px; height:64px;}
+  .desk .top{position:absolute; bottom:22px; left:0; width:118px; height:8px; background:#fff; border-radius:4px;}
+  .desk .mon{position:absolute; bottom:30px; width:34px; height:24px; background:#DCEBF3; border:2px solid #fff; border-radius:4px;}
+  .desk .chair{position:absolute; right:6px; bottom:0; width:26px; height:30px; background:#F3CBD8; border-radius:8px 8px 4px 4px;}
+  .starlamp{position:absolute; right:44px; bottom:22px;}
+  .table{position:absolute; left:50%; transform:translateX(-58%); bottom:18px; width:96px; height:34px;}
+  .table .ttop{position:absolute; top:8px; left:0; width:96px; height:10px; background:#fff; border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,.05);}
+  .table .tleg{position:absolute; top:16px; width:5px; height:16px; background:#fff;}
+  .bearpos{position:absolute; left:50%; transform:translateX(-50%); bottom:52px;}
+  .band{display:flex; align-items:center; justify-content:space-between; background:#EAF5F9; padding:10px 14px 4px;}
+  .bandbtn{display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none; cursor:pointer; font-family:inherit; font-size:11px; color:var(--sky-dark); font-weight:700;}
+  .bandbtn .circlebtn{width:44px; height:44px;}
+  .bandcenter{text-align:center; font-size:12px;}
+  .bandcenter .now{font-weight:800; font-size:13px;}
+  /* くまったー */
+  .khead{display:flex; align-items:center; gap:8px; margin:2px 0 4px;}
+  .khead h1{font-size:22px; margin:0; font-weight:800; color:#1F2A31;}
+  .ktabs{display:flex; gap:16px; border-bottom:1px solid var(--line); margin-bottom:10px;}
+  .ktabs button{border:none; background:none; padding:8px 2px; font-size:13px; font-weight:700; color:var(--muted); cursor:pointer; font-family:inherit; border-bottom:3px solid transparent;}
+  .ktabs button.on{color:var(--text); border-bottom-color:var(--sky);}
+  .post{background:#fff; border-radius:20px; padding:12px 14px; margin-bottom:10px; box-shadow:0 2px 10px rgba(91,157,196,.08);}
+  .post .phead{display:flex; gap:9px; align-items:flex-start;}
+  .avatar{width:38px; height:38px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; background:var(--pink-soft);}
+  .pname{font-weight:800; font-size:13px;}
+  .phandle{color:var(--muted); font-size:12px; font-weight:400;}
+  .ptext{margin:4px 0 8px 47px; white-space:pre-wrap; word-break:break-word;}
+  .pactions{display:flex; gap:22px; margin-left:47px; color:var(--muted); font-size:12px;}
+  .pactions button{background:none; border:none; cursor:pointer; color:var(--muted); font-size:12px; display:flex; align-items:center; gap:5px; padding:2px; font-family:inherit;}
+  .pactions button.liked{color:var(--pink-dark);}
+  .pactions button.bmed{color:var(--sky-dark);}
+  .reply{margin:8px 0 0 47px; border-top:1px solid var(--line); padding-top:8px;}
+  .reply .ptext{margin-left:47px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;}
+  .chip{border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; color:var(--text);}
+  .chip.on{background:var(--sky); color:#fff; border-color:var(--sky);}
+  .chip.pink.on{background:var(--pink-soft); color:var(--pink-dark); border-color:var(--pink);}
+  .dmwrap{display:flex; flex-direction:column; gap:8px; margin-bottom:10px;}
+  .dmrow{display:flex; gap:8px; align-items:flex-end;}
+  .dmrow.me{justify-content:flex-end;}
+  .dm{max-width:74%; padding:9px 13px; border-radius:18px; font-size:14px; white-space:pre-wrap; word-break:break-word;}
+  .dm.me{background:var(--sky); color:#fff; border-bottom-right-radius:6px;}
+  .dm.bear{background:var(--pink-soft); color:var(--text); border-bottom-left-radius:6px;}
+  .sendbtn{width:42px; height:42px; border-radius:50%; background:var(--pink-dark); border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;}
+  /* お給料 */
+  .salcard{border-radius:22px; padding:14px; margin-bottom:10px;}
+  .salcard.blue{background:#E3F0F7;} .salcard.pink{background:#FDEBF2;} .salcard.cream{background:#FFF4DC;} .salcard.gray{background:#EEF1F3;}
+  .yenicon{width:28px; height:28px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex:none;}
+  .salhead{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .salhead .sname{font-weight:800; font-size:15px;}
+  .salhead .stotal{margin-left:auto; font-weight:800;}
+  .salrow{display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid rgba(255,255,255,.7); font-size:13px;}
+  .datepill{background:#fff; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; color:var(--sky-dark);}
+  .datepill.unset{color:var(--pink-dark); background:#fff;}
+  .mini{border:none; background:rgba(255,255,255,.85); border-radius:999px; padding:3px 9px; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit; color:var(--muted);}
   .tabpage{display:none;} .tabpage.on{display:block;}
   .hourly{display:flex; gap:10px; overflow-x:auto; padding:6px 0;}
   .hourly .h{text-align:center; font-size:11px; color:var(--muted); min-width:38px;}
@@ -104,9 +173,12 @@
       <div id="taskList" class="mt"></div>
     </div>
     <div class="card">
-      <div class="row"><h2 class="grow">福岡の天気</h2><span class="muted" id="weatherTime"></span></div>
+      <div class="row"><h2 class="grow" id="weatherTitle">福岡の天気</h2><button class="pill pill-white" onclick="changePlace()">場所を変更</button></div>
       <div id="weatherBox" class="muted">取得中…</div>
+      <div class="statgrid" id="weatherStats"></div>
+      <div class="muted mt">時間ごとの気温</div>
       <div class="hourly" id="hourlyBox"></div>
+      <div class="muted" id="weatherTime"></div>
     </div>
     <div class="card">
       <h2>今日のおすすめコーデ</h2>
@@ -123,17 +195,34 @@
     </div>
   </section>
 
-  <!-- しろくま -->
+  <!-- おへや -->
   <section id="page-bear" class="tabpage">
-    <div class="room">
-      <div class="clockbadge"><span id="bearDate"></span><span class="time" id="bearClock"></span></div>
-      <div class="bubble" id="bearSpeech">小さくても進んでる。それが一番続くやり方だよ♡</div>
-      <div class="bearwrap" id="bearSvg"></div>
-      <div class="row" style="justify-content:center; gap:10px; padding:6px 0 10px;">
-        <button class="pill pill-soft" onclick="giveSnack()">おやつ</button>
-        <button class="pill pill-white" onclick="toggleScheduleEdit()">じかん</button>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="topbar">
+        <button class="circlebtn" aria-label="メニュー">≡</button>
+        <span id="bearFaceTop"></span>
+        <button class="circlebtn" aria-label="その他">…</button>
+      </div>
+      <div class="scene">
+        <div class="clockbadge"><span id="bearDate"></span><span class="time" id="bearClock"></span></div>
+        <div class="bubble" id="bearSpeech">小さくても進んでる。それが一番続くやり方だよ♡</div>
+        <div class="bed"><div class="head"></div><div class="pillow"></div><div class="mat"></div><div class="leg" style="left:18px"></div><div class="leg" style="right:8px"></div></div>
+        <div class="desk"><div class="mon" style="left:6px"></div><div class="mon" style="left:44px"></div><div class="mon" style="left:82px"></div><div class="top"></div><div class="chair"></div></div>
+        <div class="bearpos"><div class="bearwrap" id="bearSvg" style="padding-top:0"></div></div>
+        <div class="table"><div class="ttop"></div><div class="tleg" style="left:16px"></div><div class="tleg" style="right:16px"></div><svg style="position:absolute;top:-14px;left:34px" width="28" height="20" viewBox="0 0 28 20"><ellipse cx="14" cy="16" rx="12" ry="3" fill="#fff"/><path d="M5 15 a9 7 0 0 1 18 0z" fill="#F6C177"/><circle cx="14" cy="7" r="2.4" fill="#EE6FA0"/></svg></div>
+        <svg class="starlamp" width="30" height="42" viewBox="0 0 30 42"><path d="M15 2 l3.5 7.5 8 1 -6 5.5 1.7 8 -7.2-4 -7.2 4 1.7-8 -6-5.5 8-1z" fill="#FFE9A8"/><rect x="13.8" y="24" width="2.4" height="12" fill="#E8D9B0"/><ellipse cx="15" cy="38" rx="7" ry="2.4" fill="#F3CBD8"/></svg>
+      </div>
+      <div class="band">
+        <button class="bandbtn" onclick="giveSnack()"><span class="circlebtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B9DC4" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v7M5 3v4a2 2 0 0 0 4 0V3M7 10v11M17 3c-1.6 1.8-2 4.5-2 7h2v11M17 3v7"/></svg></span>おやつ</button>
+        <div class="bandcenter"><div class="muted" id="bandDayType">今日の予定で過ごしてるよ</div><div class="now" id="bandNow">いま：—</div></div>
+        <button class="bandbtn" onclick="goTime()"><span class="circlebtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B9DC4" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>じかん</button>
       </div>
     </div>
+  </section>
+
+  <!-- おやつ・タイムライン -->
+  <section id="page-snack" class="tabpage">
+    <div class="row"><h1 class="date grow">今日のじかん</h1><button class="pill pill-outline-pink" onclick="renderBear()">♡更新♡</button></div>
     <div class="card" id="scheduleEdit" style="display:none">
       <h2>スケジュールを追加</h2>
       <div class="formgrid">
@@ -145,15 +234,50 @@
     </div>
     <div class="timeline" id="timelineBox"></div>
     <div class="card">
-      <h2>おやつの記録</h2>
+      <div class="row"><h2 class="grow">おやつの記録</h2><button class="pill pill-soft" onclick="giveSnack()">おやつを記録</button></div>
       <div id="snackLog" class="muted">まだ記録がありません</div>
+    </div>
+  </section>
+
+  <!-- くまったー -->
+  <section id="page-kumatter" class="tabpage">
+    <div class="khead"><h1>Kumatter</h1><span id="kumaFaceHead"></span><span class="grow"></span><button class="pill pill-outline-pink" onclick="renderKumatter()">♡更新♡</button></div>
+    <div class="ktabs">
+      <button id="ktab-feed" class="on" onclick="setKTab('feed')">おすすめ</button>
+      <button id="ktab-dm" onclick="setKTab('dm')">しろくま</button>
+      <button id="ktab-saved" onclick="setKTab('saved')">保存したポスト</button>
+      <button id="ktab-bm" onclick="setKTab('bm')">ブックマーク</button>
+    </div>
+    <div id="k-feed">
+      <div class="card">
+        <input type="text" id="postInput" placeholder="いまどうしてる？">
+        <div class="row mt">
+          <select id="postGenre" style="width:auto; flex:1"><option>その他</option><option>推し</option><option>グルメ・スイーツ</option><option>コスメ・美容</option></select>
+          <button class="pill pill-sky" onclick="addPost()">ポストする</button>
+        </div>
+      </div>
+      <div id="postList"></div>
+    </div>
+    <div id="k-dm" style="display:none">
+      <div class="dmwrap" id="dmList"></div>
+      <div class="row">
+        <input type="text" id="dmInput" placeholder="しろくまにメッセージ">
+        <button class="sendbtn" onclick="sendDm()" aria-label="送信"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 11.5 21 3l-6.5 18-3-7.5z"/></svg></button>
+      </div>
+    </div>
+    <div id="k-saved" style="display:none">
+      <div class="chips" id="genreChips"></div>
+      <div id="savedList"></div>
+    </div>
+    <div id="k-bm" style="display:none">
+      <div id="bmList"></div>
     </div>
   </section>
 
   <!-- お金 -->
   <section id="page-money" class="tabpage">
     <div class="row"><button class="pill pill-white" onclick="moveMonth(-1)">‹</button><h1 class="date grow" style="text-align:center" id="monthLabel"></h1><button class="pill pill-white" onclick="moveMonth(1)">›</button></div>
-    <div class="seg">
+    <div class="seg seg-money">
       <button id="mtab-history" class="on" onclick="setMoneyTab('history')">購入履歴</button>
       <button id="mtab-wallet" onclick="setMoneyTab('wallet')">お財布</button>
       <button id="mtab-salary" onclick="setMoneyTab('salary')">お給料</button>
@@ -238,27 +362,36 @@
 
     <div id="money-salary" style="display:none">
       <div class="card">
-        <h2>お給料の設定</h2>
+        <div class="row"><span class="muted">給料</span><span class="grow"></span><b style="font-size:22px" id="salaryTotal">—</b></div>
         <div class="formgrid">
           <input type="number" id="salaryAmount" placeholder="給料の手取り">
           <input type="number" id="salaryDay" placeholder="給料日（毎月○日）">
           <input type="number" id="savingGoal" placeholder="貯金したい額">
           <button class="pill pill-sky" onclick="saveSalary()">保存する</button>
         </div>
+        <div class="muted mt" id="salarySub"></div>
       </div>
+      <div id="salaryCards"></div>
       <div class="bluecard">
-        <div>給料のうち使ってOKな目安</div>
-        <div class="big" id="salaryOk">—</div>
-        <div style="font-size:12px; opacity:.9" id="salarySub"></div>
+        <div class="row"><span>残りの支出合計</span><span class="grow"></span><b style="font-size:22px" id="salRemain">0円</b></div>
+        <div style="font-size:12px; opacity:.9">銀行A＋銀行B＋現金</div>
+        <div class="row mt" style="font-size:13px"><span>済を含む合計</span><span class="grow"></span><span id="salAll">0円</span></div>
+        <div class="row" style="font-size:13px"><span>給料との差</span><span class="grow"></span><span id="salDiff">—</span></div>
+      </div>
+      <div class="salcard gray">
+        <div class="salhead"><span class="yenicon" style="background:#9AA7AF">✓</span><span class="sname">済</span><span class="stotal muted" style="font-weight:400">支払い済み</span></div>
+        <div id="salDoneList"></div>
       </div>
     </div>
   </section>
 </div>
 
 <nav class="nav">
-  <button id="nav-home" class="on" onclick="setPage('home')">ホーム</button>
-  <button id="nav-bear" onclick="setPage('bear')">しろくま</button>
-  <button id="nav-money" onclick="setPage('money')">お金</button>
+  <button id="nav-home" class="on" onclick="setPage('home')" aria-label="ホーム" title="ホーム"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A4A54" stroke-width="1.7" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20 11.5z"/></svg></button>
+  <button id="nav-bear" onclick="setPage('bear')" aria-label="おへや" title="おへや"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.7 6.2.8-4.6 4.3 1.2 6.1L12 16.7l-5.5 3 1.2-6.1L3.1 9.3l6.2-.8z" fill="#F5C542" stroke="#E0A92E" stroke-width="1"/></svg></button>
+  <button id="nav-kumatter" onclick="setPage('kumatter')" aria-label="くまったー" title="くまったー"><svg width="24" height="26" viewBox="0 0 24 28"><path d="M6 4h12v19l-6-4.5L6 23z" fill="#D6455B"/><rect x="5" y="2" width="14" height="4" rx="2" fill="#B79CED"/><circle cx="12" cy="10" r="2.2" fill="#F6A8C1"/></svg></button>
+  <button id="nav-snack" onclick="setPage('snack')" aria-label="おやつ・タイムライン" title="おやつ・タイムライン"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M13 10c2-3 1-6-1-8M15 10c1-3.4 3.4-5.4 6.4-6M11 10.4C9.6 7.6 7 6 4.4 6" stroke="#6FBF73" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 11c4.6-1.8 9.4-.6 11 2.4 1.3 2.5-1.8 6.4-5.6 9.4-1.6 1.3-3.6 1.1-4.4-.4C8.4 19.6 7.4 13 9 11z" fill="#F58A3C"/><path d="M12 15l3 .6M11.6 18.6l2.6.4" stroke="#D96F27" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <button id="nav-money" onclick="setPage('money')" aria-label="お金" title="お金"><svg width="28" height="26" viewBox="0 0 30 26"><ellipse cx="11" cy="18" rx="8" ry="5" fill="#F5C542" stroke="#E0A92E"/><ellipse cx="11" cy="14.5" rx="8" ry="5" fill="#FFD66B" stroke="#E0A92E"/><ellipse cx="20" cy="10" rx="7" ry="4.6" fill="#FFD66B" stroke="#E0A92E"/><text x="20" y="13.4" font-size="8" font-weight="800" fill="#B57E14" text-anchor="middle">¥</text></svg></button>
 </nav>
 
 <script>
@@ -282,9 +415,18 @@ if(!S){
   save();
 }
 function save(){localStorage.setItem("shirokuma",JSON.stringify(S));}
+if(!S.kumatter){S.kumatter={posts:[{id:1,who:"bear",text:"くまったーへようこそ♡ ここはわたしたち専用の場所だよ。投稿したら、しろくまが返事するね。",genre:"その他",ts:Date.now(),likes:0,liked:false,bm:false,replies:[]}],dm:[{who:"bear",text:"こんにちは♡ 今日はどんな一日だった？",ts:Date.now()}]};}
+if(!S.salaryCards){S.salaryCards=[
+  {id:"bankA",name:"銀行A",cls:"blue",icon:"#5B9DC4",items:[{name:"家賃",amount:55000,date:"12/27",done:false},{name:"電気・ガス",amount:8000,date:"12/25",done:false},{name:"通信費",amount:4500,date:null,done:false}]},
+  {id:"bankB",name:"銀行B",cls:"pink",icon:"#EE6FA0",items:[{name:"カード支払い",amount:18000,date:"12/26",done:false},{name:"サブスクまとめ",amount:2000,date:null,done:false},{name:"ほしいもの貯金",amount:null,date:null,done:false}]},
+  {id:"cash",name:"現金",cls:"cream",icon:"#E0A92E",items:[{name:"食費",amount:30000,date:null,done:false},{name:"日用品",amount:5000,date:null,done:false},{name:"おこづかい",amount:10000,date:null,done:false}]}
+];}
+if(!S.weatherPlace){S.weatherPlace={name:"福岡",lat:33.59,lon:130.40};}
+save();
 let seg="todo", moneyTab="history", viewMonth=new Date(); viewMonth.setDate(1);
 
-function setPage(p){["home","bear","money"].forEach(x=>{$("page-"+x).classList.toggle("on",x===p);$("nav-"+x).classList.toggle("on",x===p);});window.scrollTo(0,0);}
+function setPage(p){["home","bear","kumatter","snack","money"].forEach(x=>{$("page-"+x).classList.toggle("on",x===p);$("nav-"+x).classList.toggle("on",x===p);});window.scrollTo(0,0);}
+function goTime(){setPage("snack");$("scheduleEdit").style.display="";}
 function setSeg(s){seg=s;$("segTodo").classList.toggle("on",s==="todo");$("segRoutine").classList.toggle("on",s==="routine");renderTasks();}
 function setMoneyTab(t){moneyTab=t;["history","wallet","salary"].forEach(x=>{$("money-"+x).style.display=x===t?"":"none";$("mtab-"+x).classList.toggle("on",x===t);});renderMoney();}
 
@@ -307,17 +449,31 @@ const WCODE={0:"快晴",1:"晴れ",2:"曇りがち",3:"曇り",45:"霧",48:"霧"
 let curTemp=null;
 async function loadWeather(){
   try{
-    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=33.59&longitude=130.40&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m,apparent_temperature&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=2");
+    const p=S.weatherPlace;
+    $("weatherTitle").textContent=p.name+"の天気";
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m,apparent_temperature&hourly=temperature_2m,precipitation_probability,uv_index&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=2`);
     const w=await r.json();
     curTemp=Math.round(w.current.temperature_2m);
-    $("weatherBox").innerHTML=`<div class="row"><span class="big">${curTemp}°</span><div><div style="font-weight:800">${WCODE[w.current.weather_code]||""}</div><div class="muted">最高 ${Math.round(w.daily.temperature_2m_max[0])}° / 最低 ${Math.round(w.daily.temperature_2m_min[0])}°</div></div></div><div class="muted mt">風速 ${Math.round(w.current.wind_speed_10m)}km/h ・ 湿度 ${w.current.relative_humidity_2m}% ・ 体感 ${Math.round(w.current.apparent_temperature)}°</div>`;
-    $("weatherTime").textContent="福岡";
     const nowH=new Date().getHours();
+    $("weatherBox").innerHTML=`<div class="row"><span class="big">${curTemp}°</span><div><div style="font-weight:800">${WCODE[w.current.weather_code]||""}</div><div class="muted">最高 ${Math.round(w.daily.temperature_2m_max[0])}° / 最低 ${Math.round(w.daily.temperature_2m_min[0])}°</div></div></div>`;
+    $("weatherStats").innerHTML=`<div class="statbox">風速<b>約${Math.round(w.current.wind_speed_10m)}km/h</b></div><div class="statbox">湿度<b>${w.current.relative_humidity_2m}%</b></div><div class="statbox">体感温度<b>${Math.round(w.current.apparent_temperature)}°</b></div><div class="statbox">UV指数<b>${Math.round(w.hourly.uv_index[nowH]??0)}</b></div>`;
+    const d=new Date();
+    $("weatherTime").textContent=`天気：${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} 時点`;
     let html="";
-    for(let i=nowH;i<nowH+12;i++){const idx=i; if(idx>=w.hourly.time.length)break; html+=`<div class="h">${idx%24}時<b>${Math.round(w.hourly.temperature_2m[idx])}°</b>${w.hourly.precipitation_probability[idx]??0}%</div>`;}
+    for(let i=nowH;i<nowH+24;i+=3){const idx=i; if(idx>=w.hourly.time.length)break; html+=`<div class="h">${idx%24}時<b>${Math.round(w.hourly.temperature_2m[idx])}°</b>${w.hourly.precipitation_probability[idx]??0}%</div>`;}
     $("hourlyBox").innerHTML=html;
     renderOutfit();
   }catch(e){$("weatherBox").textContent="天気を取得できませんでした";}
+}
+async function changePlace(){
+  const name=prompt("天気を表示する場所の名前（例：大阪）");
+  if(!name)return;
+  try{
+    const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)+"&count=1&language=ja");
+    const g=await r.json();
+    if(g.results&&g.results[0]){S.weatherPlace={name:g.results[0].name,lat:g.results[0].latitude,lon:g.results[0].longitude};save();loadWeather();}
+    else alert("場所が見つかりませんでした");
+  }catch(e){alert("場所を変更できませんでした");}
 }
 function renderOutfit(){
   const t=curTemp??15;
@@ -341,9 +497,10 @@ function renderFortune(){
   $("fortuneBox").innerHTML=`<div style="font-size:18px;color:var(--pink-dark)">${"★".repeat(stars)}${"☆".repeat(5-stars)}</div><div class="mt">${msgs[seed%msgs.length]}</div>`;
 }
 
-const BEAR_SVG=`<svg width="190" height="170" viewBox="0 0 190 170"><ellipse cx="95" cy="152" rx="58" ry="10" fill="#DCEBF2"/><circle cx="58" cy="42" r="17" fill="#fff"/><circle cx="132" cy="42" r="17" fill="#fff"/><circle cx="58" cy="42" r="8" fill="#FDEAF1"/><circle cx="132" cy="42" r="8" fill="#FDEAF1"/><ellipse cx="95" cy="105" rx="52" ry="46" fill="#fff"/><circle cx="95" cy="62" r="38" fill="#fff"/><ellipse cx="95" cy="72" rx="15" ry="11" fill="#FFF6F8"/><circle cx="80" cy="58" r="6.5" fill="#232A30"/><circle cx="110" cy="58" r="6.5" fill="#232A30"/><path d="M80 61.5 c-2.2-1.8-3.4-3-3.4-4.4 0-1 .8-1.7 1.7-1.7.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 .9 0 1.7.7 1.7 1.7 0 1.4-1.2 2.6-3.4 4.4z" fill="#fff"/><path d="M110 61.5 c-2.2-1.8-3.4-3-3.4-4.4 0-1 .8-1.7 1.7-1.7.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 .9 0 1.7.7 1.7 1.7 0 1.4-1.2 2.6-3.4 4.4z" fill="#fff"/><ellipse cx="95" cy="68" rx="5" ry="3.6" fill="#3A4A54"/><path d="M95 72 q0 5 -6 5 M95 72 q0 5 6 5" stroke="#3A4A54" fill="none" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="69" cy="70" rx="7" ry="4.5" fill="#F6A8C1" opacity=".5"/><ellipse cx="121" cy="70" rx="7" ry="4.5" fill="#F6A8C1" opacity=".5"/><ellipse cx="95" cy="112" rx="26" ry="22" fill="#FFF6F8"/><ellipse cx="48" cy="108" rx="11" ry="17" fill="#fff" transform="rotate(18 48 108)"/><ellipse cx="142" cy="108" rx="11" ry="17" fill="#fff" transform="rotate(-18 142 108)"/><ellipse cx="72" cy="148" rx="14" ry="8" fill="#fff"/><ellipse cx="118" cy="148" rx="14" ry="8" fill="#fff"/><path d="M160 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD66B"/><path d="M28 52 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F6A8C1"/></svg>`;
+const BEAR_FACE=`<svg width="38" height="38" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="26" cy="26" r="11" fill="#fff"/><circle cx="74" cy="26" r="11" fill="#fff"/><circle cx="26" cy="26" r="5" fill="#FDEAF1"/><circle cx="74" cy="26" r="5" fill="#FDEAF1"/><circle cx="50" cy="54" r="34" fill="#fff"/><circle cx="38" cy="50" r="5.5" fill="#232A30"/><circle cx="62" cy="50" r="5.5" fill="#232A30"/><circle cx="39.8" cy="48" r="1.8" fill="#fff"/><circle cx="63.8" cy="48" r="1.8" fill="#fff"/><ellipse cx="50" cy="59" rx="4.4" ry="3.2" fill="#3A4A54"/><path d="M50 62.5 q0 4 -5 4 M50 62.5 q0 4 5 4" stroke="#3A4A54" fill="none" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="30" cy="61" rx="6" ry="3.8" fill="#F6A8C1" opacity=".5"/><ellipse cx="70" cy="61" rx="6" ry="3.8" fill="#F6A8C1" opacity=".5"/></svg>`;
+const BEAR_SVG=`<svg width="128" height="115" viewBox="0 0 190 170"><ellipse cx="95" cy="152" rx="58" ry="10" fill="#DCEBF2"/><circle cx="58" cy="42" r="17" fill="#fff"/><circle cx="132" cy="42" r="17" fill="#fff"/><circle cx="58" cy="42" r="8" fill="#FDEAF1"/><circle cx="132" cy="42" r="8" fill="#FDEAF1"/><ellipse cx="95" cy="105" rx="52" ry="46" fill="#fff"/><circle cx="95" cy="62" r="38" fill="#fff"/><ellipse cx="95" cy="72" rx="15" ry="11" fill="#FFF6F8"/><circle cx="80" cy="58" r="6.5" fill="#232A30"/><circle cx="110" cy="58" r="6.5" fill="#232A30"/><path d="M80 61.5 c-2.2-1.8-3.4-3-3.4-4.4 0-1 .8-1.7 1.7-1.7.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 .9 0 1.7.7 1.7 1.7 0 1.4-1.2 2.6-3.4 4.4z" fill="#fff"/><path d="M110 61.5 c-2.2-1.8-3.4-3-3.4-4.4 0-1 .8-1.7 1.7-1.7.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 .9 0 1.7.7 1.7 1.7 0 1.4-1.2 2.6-3.4 4.4z" fill="#fff"/><ellipse cx="95" cy="68" rx="5" ry="3.6" fill="#3A4A54"/><path d="M95 72 q0 5 -6 5 M95 72 q0 5 6 5" stroke="#3A4A54" fill="none" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="69" cy="70" rx="7" ry="4.5" fill="#F6A8C1" opacity=".5"/><ellipse cx="121" cy="70" rx="7" ry="4.5" fill="#F6A8C1" opacity=".5"/><ellipse cx="95" cy="112" rx="26" ry="22" fill="#FFF6F8"/><ellipse cx="48" cy="108" rx="11" ry="17" fill="#fff" transform="rotate(18 48 108)"/><ellipse cx="142" cy="108" rx="11" ry="17" fill="#fff" transform="rotate(-18 142 108)"/><ellipse cx="72" cy="148" rx="14" ry="8" fill="#fff"/><ellipse cx="118" cy="148" rx="14" ry="8" fill="#fff"/><path d="M160 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD66B"/><path d="M28 52 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#F6A8C1"/></svg>`;
 function bearFx(){
-  const room=document.querySelector(".room"); if(!room)return;
+  const room=document.querySelector(".scene"); if(!room)return;
   ["♡","★","♡","❄"].forEach((c,i)=>{const s=document.createElement("span");s.className="fx";s.textContent=c;s.style.left=(38+i*9)+"%";s.style.top="52%";s.style.color=i%2?"#FFD66B":"#EE6FA0";s.style.animationDelay=(i*0.12)+"s";room.appendChild(s);setTimeout(()=>s.remove(),1800);});
 }
 function bearHop(){
@@ -354,10 +511,15 @@ const SPEECHES=["小さくても進んでる。それが一番続くやり方だ
 function renderBear(){
   $("bearSvg").innerHTML=BEAR_SVG;
   $("bearSvg").onclick=()=>{bearHop();bearFx();};
+  $("bearFaceTop").innerHTML=BEAR_FACE;
+  $("kumaFaceHead").innerHTML=BEAR_FACE;
   const d=new Date();
-  $("bearDate").textContent=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
+  $("bearDate").textContent=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}（${"日月火水木金土"[d.getDay()]}）`;
   $("bearClock").textContent=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
   const nowMin=d.getHours()*60+d.getMinutes();
+  const cur=S.schedule.find(x=>{const [sh,sm]=x.s.split(":").map(Number),[eh,em]=x.e.split(":").map(Number);return nowMin>=sh*60+sm&&nowMin<eh*60+em;});
+  $("bandDayType").textContent=(d.getDay()===0||d.getDay()===6)?"休日の予定で過ごしてるよ":"今日の予定で過ごしてるよ";
+  $("bandNow").textContent="いま："+(cur?cur.t:"のんびり中");
   const done=S.scheduleDone[todayStr()]||{};
   $("timelineBox").innerHTML=S.schedule.map((x,i)=>{
     const [sh,sm]=x.s.split(":").map(Number), [eh,em]=x.e.split(":").map(Number);
@@ -409,13 +571,38 @@ function renderMoney(){
   $("chargeList").innerHTML=S.charges.map((c,i)=>{const planned=S.plans.filter(p=>p.pay==="チャージ").reduce((a,p)=>a+p.amount,0);return `<div class="task"><div class="grow"><b>${esc(c.name)}</b><div class="muted">よゆう ${yen(c.balance-planned)}（残高 ${yen(c.balance)} − チャージで買う予定 ${yen(planned)}）</div></div><button class="pill pill-pink" onclick="chargeMove(${i},1)">チャージする</button><button class="pill pill-soft" onclick="chargeMove(${i},-1)">使う</button></div>`;}).join("");
   $("cashList").innerHTML=S.cashLog.slice().reverse().slice(0,10).map(c=>`<div class="task"><div class="grow">${esc(c.name)}</div><b style="color:${c.amount>=0?"var(--sky-dark)":"inherit"}">${c.amount>=0?"＋":"−"}${yen(Math.abs(c.amount))}</b></div>`).join("")||'<div class="muted">記録はありません</div>';
   // salary
-  const sal=S.salary;
-  if(sal.amount>0){
-    const fixed=subTotal; const ok=sal.amount-sal.save-fixed;
-    $("salaryOk").textContent=yen(ok);
-    $("salarySub").textContent=`手取り ${yen(sal.amount)} − 貯金 ${yen(sal.save)} − 定期購入 ${yen(fixed)}（毎月${sal.day}日が給料日）`;
-  } else {$("salaryOk").textContent="—";$("salarySub").textContent="給料を設定すると目安が出ます";}
+  renderSalaryCards(subTotal);
 }
+function salSum(items){return items.filter(i=>i.amount!=null).reduce((a,i)=>a+i.amount,0);}
+function renderSalaryCards(subTotal){
+  const sal=S.salary;
+  $("salaryTotal").textContent=sal.amount>0?yen(sal.amount):"—";
+  $("salarySub").textContent=sal.amount>0?`毎月${sal.day}日が給料日・貯金したい額 ${yen(sal.save)}・定期購入の毎月合計 ${yen(subTotal)}`:"給料を設定すると、給料との差が出ます";
+  let remain=0, all=0;
+  $("salaryCards").innerHTML=S.salaryCards.map((c,ci)=>{
+    const active=c.items.filter(i=>!i.done), doneItems=c.items.filter(i=>i.done);
+    const total=salSum(active); remain+=total; all+=total+salSum(doneItems);
+    const unset=active.filter(i=>i.amount==null).length;
+    const rows=active.map(it=>{const ii=c.items.indexOf(it);return `<div class="salrow"><span class="grow">${esc(it.name)}</span>${it.amount==null?'<span class="datepill unset">未入力</span>':`<b>${yen(it.amount)}</b>`}${it.date?`<span class="datepill">${esc(it.date)}</span>`:'<span class="muted">—</span>'}<button class="mini" onclick="salDone(${ci},${ii})">済へ</button><button class="del" onclick="salDel(${ci},${ii})">×</button></div>`;}).join("");
+    return `<div class="salcard ${c.cls}"><div class="salhead"><span class="yenicon" style="background:${c.icon}">¥</span><span class="sname">${esc(c.name)}</span><span class="stotal">合計 ${yen(total)}${unset?`<div class="muted" style="text-align:right">未入力${unset}件</div>`:""}</span><button class="mini" onclick="salAdd(${ci})">＋追加</button></div><div class="row muted" style="font-size:11px"><span class="grow">項目名</span><span>金額</span><span style="width:64px;text-align:center">日付</span></div>${rows||'<div class="muted">項目はありません</div>'}</div>`;
+  }).join("");
+  const doneAll=[];
+  S.salaryCards.forEach((c,ci)=>c.items.forEach((it,ii)=>{if(it.done)doneAll.push({c,ci,it,ii});}));
+  $("salDoneList").innerHTML=doneAll.map(x=>`<div class="salrow"><span class="grow">${esc(x.it.name)} <span class="muted">（${esc(x.c.name)}）</span></span><b>${x.it.amount==null?"—":yen(x.it.amount)}</b>${x.it.date?`<span class="datepill">${esc(x.it.date)}</span>`:""}<button class="mini" onclick="salUndone(${x.ci},${x.ii})">戻す</button><button class="del" onclick="salDel(${x.ci},${x.ii})">×</button></div>`).join("")||'<div class="muted">支払い済みはありません</div>';
+  $("salRemain").textContent=yen(remain);
+  $("salAll").textContent=yen(all);
+  $("salDiff").textContent=sal.amount>0?((sal.amount-all>=0?"+":"−")+yen(Math.abs(sal.amount-all))):"—";
+}
+function salAdd(ci){
+  const name=prompt("項目名"); if(!name)return;
+  const amt=prompt("金額（未定なら空のまま）");
+  const date=prompt("引き落とし日（例：12/27、なければ空）");
+  S.salaryCards[ci].items.push({name,amount:amt===""||amt==null?null:+amt,date:date||null,done:false});
+  save(); renderMoney();
+}
+function salDel(ci,ii){S.salaryCards[ci].items.splice(ii,1);save();renderMoney();}
+function salDone(ci,ii){S.salaryCards[ci].items[ii].done=true;save();renderMoney();}
+function salUndone(ci,ii){S.salaryCards[ci].items[ii].done=false;save();renderMoney();}
 function togglePlanForm(){const e=$("planForm");e.style.display=e.style.display==="none"?"":"none";}
 function toggleExpForm(){const e=$("expForm");e.style.display=e.style.display==="none"?"":"none";$("expDate").value=todayStr();}
 function addPlan(){const name=$("planName").value.trim(),amount=+$("planAmount").value,date=$("planDate").value;if(!name||!amount||!date)return;S.plans.push({name,amount,date,cat:$("planCat").value,pay:$("planPay").value,tag:document.querySelector('input[name=planTag]:checked').value});save();renderMoney();}
@@ -431,11 +618,55 @@ function cashMove(){const name=prompt("内容（例：お財布に足した）")
 function reconcile(){const v=+prompt("今のお財布の中身を数えて入力してね");if(isNaN(v))return;const diff=v-S.cash;S.cash=v;S.cashLog.push({name:"数えて合わせた調整",amount:diff,d:todayStr()});save();renderMoney();}
 function saveSalary(){S.salary={amount:+$("salaryAmount").value||0,day:+$("salaryDay").value||25,save:+$("savingGoal").value||0};save();renderMoney();}
 
+/* くまったー */
+let kTab="feed", savedGenre="すべて";
+const BEAR_REPLIES=["わあ、教えてくれてありがとう♡","いいね！しろくまも気になるなあ","おつかれさま♡ ゆっくりしてね","すごい！がんばってるね✨","それ、とっても素敵だと思うよ♡","へえ〜！もっと聞きたいな"];
+const DM_REPLIES=["うんうん、それで？♡","わあ、いいね！","しろくまは味方だよ♡","おつかれさま。おやつ食べた？","なるほどね〜、教えてくれてありがとう","今日もいっしょにがんばろうね♡"];
+function pickReply(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function timeLabel(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return"たった今";if(m<60)return m+"分";const h=Math.floor(m/60);if(h<24)return h+"時間";return Math.floor(h/24)+"日";}
+function setKTab(t){kTab=t;["feed","dm","saved","bm"].forEach(x=>{$("k-"+x).style.display=x===t?"":"none";$("ktab-"+x).classList.toggle("on",x===t);});renderKumatter();}
+function postHtml(p){
+  const isBear=p.who==="bear";
+  const av=isBear?`<span class="avatar">${BEAR_FACE}</span>`:`<span class="avatar"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9.3-9C1 7.6 3 4.5 6.2 4.5c2 0 3.4 1.1 4.3 2.4l1.5 2 1.5-2c.9-1.3 2.3-2.4 4.3-2.4 3.2 0 5.2 3.1 3.5 6.5C19 15.4 12 20 12 20z" fill="#F6A8C1"/></svg></span>`;
+  const name=isBear?'しろくま <span class="phandle">@shirokuma_dayo</span>':'わたし <span class="phandle">@watashi</span>';
+  const replies=p.replies.map(r=>`<div class="reply"><div class="phead"><span class="avatar">${BEAR_FACE}</span><div><span class="pname">しろくま <span class="phandle">@shirokuma_dayo</span></span> <span class="phandle">・ ${timeLabel(r.ts)}</span></div></div><div class="ptext">${esc(r.text)}</div></div>`).join("");
+  return `<div class="post"><div class="phead">${av}<div><span class="pname">${name}</span> <span class="phandle">・ ${timeLabel(p.ts)}</span>${p.genre&&p.genre!=="その他"?` <span class="tag tag-soft">${esc(p.genre)}</span>`:""}</div></div><div class="ptext">${esc(p.text)}</div><div class="pactions"><button onclick="focusPost()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20 11.5z"/></svg>${p.replies.length||""}</button><button class="${p.liked?"liked":""}" onclick="toggleLike(${p.id})"><svg width="16" height="16" viewBox="0 0 24 24" fill="${p.liked?"#EE6FA0":"none"}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.6-9.3-9C1 7.6 3 4.5 6.2 4.5c2 0 3.4 1.1 4.3 2.4l1.5 2 1.5-2c.9-1.3 2.3-2.4 4.3-2.4 3.2 0 5.2 3.1 3.5 6.5C19 15.4 12 20 12 20z"/></svg>${p.likes||""}</button><button class="${p.bm?"bmed":""}" onclick="toggleBm(${p.id})"><svg width="15" height="16" viewBox="0 0 24 24" fill="${p.bm?"#7FB8D8":"none"}" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div>${replies}</div>`;
+}
+function focusPost(){setKTab("feed");$("postInput").focus();}
+function renderKumatter(){
+  const posts=S.kumatter.posts.slice().sort((a,b)=>b.ts-a.ts);
+  $("postList").innerHTML=posts.map(postHtml).join("")||'<div class="muted">まだ投稿がありません</div>';
+  const bms=posts.filter(p=>p.bm);
+  const genres=["すべて","推し","グルメ・スイーツ","コスメ・美容","その他"];
+  $("genreChips").innerHTML=genres.map(g=>{const n=g==="すべて"?bms.length:bms.filter(p=>p.genre===g).length;return `<button class="chip ${savedGenre===g?"on":""}" onclick="savedGenre='${g}';renderKumatter()">${g} ${n}</button>`;}).join("");
+  const saved=savedGenre==="すべて"?bms:bms.filter(p=>p.genre===savedGenre);
+  $("savedList").innerHTML=saved.map(postHtml).join("")||'<div class="muted">保存したポストはありません。投稿のブックマークを押すとここに入ります。</div>';
+  $("bmList").innerHTML=bms.map(postHtml).join("")||'<div class="muted">ブックマークした投稿はありません</div>';
+  $("dmList").innerHTML=S.kumatter.dm.map(m=>m.who==="me"?`<div class="dmrow me"><div class="dm me">${esc(m.text)}</div></div>`:`<div class="dmrow"><span class="avatar">${BEAR_FACE}</span><div class="dm bear">${esc(m.text)}</div></div>`).join("");
+}
+function addPost(){
+  const v=$("postInput").value.trim(); if(!v)return;
+  const p={id:Date.now(),who:"me",text:v,genre:$("postGenre").value,ts:Date.now(),likes:0,liked:false,bm:false,replies:[]};
+  S.kumatter.posts.push(p);
+  $("postInput").value="";
+  save(); renderKumatter();
+  setTimeout(()=>{p.replies.push({text:pickReply(BEAR_REPLIES),ts:Date.now()});save();renderKumatter();},900);
+}
+function toggleLike(id){const p=S.kumatter.posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;save();renderKumatter();}
+function toggleBm(id){const p=S.kumatter.posts.find(x=>x.id===id);if(!p)return;p.bm=!p.bm;save();renderKumatter();}
+function sendDm(){
+  const v=$("dmInput").value.trim(); if(!v)return;
+  S.kumatter.dm.push({who:"me",text:v,ts:Date.now()});
+  $("dmInput").value="";
+  save(); renderKumatter();
+  setTimeout(()=>{S.kumatter.dm.push({who:"bear",text:pickReply(DM_REPLIES),ts:Date.now()});save();renderKumatter();window.scrollTo(0,document.body.scrollHeight);},900);
+}
+
 function renderAll(){
   const d=new Date();
   $("todayLabel").textContent=`${d.getMonth()+1}月${d.getDate()}日　${"日月火水木金土"[d.getDay()]}曜日`;
   $("bearSpeech").textContent=SPEECHES[d.getDate()%SPEECHES.length];
-  renderTasks(); renderDeadlines(); renderFortune(); renderBear(); renderMoney();
+  renderTasks(); renderDeadlines(); renderFortune(); renderBear(); renderMoney(); renderKumatter();
 }
 fillCats(); renderAll(); loadWeather();
 setInterval(renderBear,60000);
