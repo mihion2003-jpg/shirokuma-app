@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>しろくまアプリ</title>
+<style>
+  :root{
+    --bg:#EAF5F9; --card:#ffffff; --sky:#7FB8D8; --sky-dark:#5B9DC4;
+    --pink:#F6A8C1; --pink-dark:#EE6FA0; --pink-soft:#FDEAF1;
+    --text:#3A4A54; --muted:#8AA0AC; --line:#E3EFF5;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text);}
+  .wrap{max-width:480px; margin:0 auto; padding:16px 14px 110px;}
+  h1.date{font-size:22px; margin:4px 0 10px; font-weight:800;}
+  .card{background:var(--card); border-radius:24px; padding:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(91,157,196,.08);}
+  .card h2{font-size:15px; margin:0 0 10px; font-weight:800;}
+  .pill{display:inline-block; border:none; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .pill-sky{background:var(--sky); color:#fff;}
+  .pill-pink{background:var(--pink-dark); color:#fff;}
+  .pill-soft{background:var(--pink-soft); color:var(--pink-dark);}
+  .pill-white{background:#fff; color:var(--sky-dark); border:2px solid var(--line);}
+  .pill-outline-pink{background:#fff; color:var(--pink-dark); border:2px solid var(--pink);}
+  .seg{display:flex; background:var(--line); border-radius:999px; padding:3px; margin-bottom:12px;}
+  .seg button{flex:1; border:none; background:transparent; padding:8px; border-radius:999px; font-weight:700; font-size:13px; color:var(--muted); cursor:pointer; font-family:inherit;}
+  .seg button.on{background:var(--sky); color:#fff;}
+  .row{display:flex; align-items:center; gap:10px;}
+  .grow{flex:1;}
+  input[type=text],input[type=number],input[type=date],select{border:2px solid var(--line); border-radius:14px; padding:10px 12px; font-size:14px; font-family:inherit; background:#FBFDFE; color:var(--text); width:100%;}
+  .task{display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1px solid var(--line);}
+  .task:last-child{border-bottom:none;}
+  .task input[type=checkbox]{width:20px; height:20px; accent-color:var(--sky);}
+  .task.done .tlabel{text-decoration:line-through; color:var(--muted);}
+  .del{border:none; background:none; color:var(--muted); font-size:16px; cursor:pointer; padding:4px;}
+  .muted{color:var(--muted); font-size:12px;}
+  .big{font-size:30px; font-weight:800;}
+  .tag{display:inline-block; font-size:11px; font-weight:700; border-radius:999px; padding:2px 9px;}
+  .tag-pink{background:var(--pink-dark); color:#fff;}
+  .tag-sky{background:var(--sky); color:#fff;}
+  .tag-soft{background:var(--pink-soft); color:var(--pink-dark);}
+  .dot{width:10px; height:10px; border-radius:50%; flex:none;}
+  .bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:4px;}
+  .bar>i{display:block; height:100%; border-radius:99px;}
+  .catrow{margin-bottom:12px;}
+  .dateband{background:var(--bg); border-radius:12px; padding:6px 10px; font-weight:800; font-size:13px; margin:12px 0 6px;}
+  .bluecard{background:linear-gradient(135deg,#7FB8D8,#5B9DC4); color:#fff; border-radius:24px; padding:18px; margin-bottom:14px;}
+  .bluecard .big{color:#fff;}
+  .nav{position:fixed; left:50%; transform:translateX(-50%); bottom:16px; background:#fff; border-radius:999px; box-shadow:0 4px 20px rgba(58,74,84,.16); display:flex; padding:6px; gap:2px; z-index:10;}
+  .nav button{border:none; background:transparent; border-radius:999px; padding:9px 16px; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; font-family:inherit;}
+  .nav button.on{background:var(--sky); color:#fff;}
+  .tabpage{display:none;} .tabpage.on{display:block;}
+  .hourly{display:flex; gap:10px; overflow-x:auto; padding:6px 0;}
+  .hourly .h{text-align:center; font-size:11px; color:var(--muted); min-width:38px;}
+  .hourly .h b{display:block; color:var(--text); font-size:13px;}
+  .room{position:relative; border-radius:24px; overflow:hidden; background:linear-gradient(180deg,#FDF3E7 0%,#FDEAF1 55%,#EAF5F9 100%); padding:18px 14px 8px; margin-bottom:14px;}
+  .clockbadge{position:absolute; top:12px; left:12px; background:#fff; border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .clockbadge .time{color:var(--pink-dark); font-size:18px; font-weight:800; margin-left:6px;}
+  .bubble{position:absolute; top:12px; right:12px; background:#fff; border-radius:16px; padding:8px 12px; font-size:12px; max-width:46%; box-shadow:0 2px 8px rgba(0,0,0,.06); line-height:1.5;}
+  .bearwrap{text-align:center; padding-top:44px;}
+  .timeline{margin-top:6px;}
+  .tl{display:flex; gap:12px;}
+  .tl .tcol{width:48px; text-align:right; font-size:12px; font-weight:700; color:var(--muted); padding-top:14px;}
+  .tl .tcol.now{color:var(--pink-dark);}
+  .tl .line{width:2px; background:var(--line); position:relative;}
+  .tl .line::before{content:""; position:absolute; top:18px; left:50%; transform:translateX(-50%); width:9px; height:9px; border-radius:50%; background:#fff; border:2px solid var(--sky);}
+  .tl .line.now::before{background:var(--pink-dark); border-color:var(--pink-dark);}
+  .tl .card{flex:1; margin-bottom:10px; padding:12px 14px;}
+  .checkc{width:22px; height:22px; border-radius:50%; border:2px solid var(--sky); background:#fff; cursor:pointer; flex:none; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px;}
+  .checkc.done{background:var(--sky);}
+  .outfit{display:flex; gap:10px;}
+  .outfit .o{flex:1; background:var(--bg); border-radius:16px; padding:12px 8px; text-align:center; font-size:12px; font-weight:700;}
+  .outfit .o .ico{font-size:26px; display:block; margin-bottom:6px;}
+  .formgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+  .mt{margin-top:10px;} .mb{margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ホーム -->
+  <section id="page-home" class="tabpage on">
+    <div class="row"><h1 class="date grow" id="todayLabel"></h1><button class="pill pill-outline-pink" onclick="renderAll()">♡更新♡</button></div>
+    <div class="card">
+      <h2>今日の予定</h2>
+      <div id="nextDeadline" class="muted">読み込み中…</div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <button id="segTodo" class="on" onclick="setSeg('todo')">やることリスト</button>
+        <button id="segRoutine" onclick="setSeg('routine')">ルーティン</button>
+      </div>
+      <div class="row">
+        <input type="text" id="taskInput" placeholder="例：牛乳を買う、手紙をポストに">
+        <button class="pill pill-sky" onclick="addTask()">＋追加</button>
+      </div>
+      <div id="taskList" class="mt"></div>
+    </div>
+    <div class="card">
+      <div class="row"><h2 class="grow">福岡の天気</h2><span class="muted" id="weatherTime"></span></div>
+      <div id="weatherBox" class="muted">取得中…</div>
+      <div class="hourly" id="hourlyBox"></div>
+    </div>
+    <div class="card">
+      <h2>今日のおすすめコーデ</h2>
+      <div class="outfit" id="outfitBox"></div>
+      <div class="row mt">
+        <button class="pill pill-soft grow" onclick="recordOutfit()">服装を記録する</button>
+        <button class="pill pill-white grow" onclick="showOutfitLog()">似た気温の記録を見る</button>
+      </div>
+      <div id="outfitLog" class="mt muted"></div>
+    </div>
+    <div class="card">
+      <h2>今日の運勢</h2>
+      <div id="fortuneBox"></div>
+    </div>
+  </section>
+
+  <!-- しろくま -->
+  <section id="page-bear" class="tabpage">
+    <div class="room">
+      <div class="clockbadge"><span id="bearDate"></span><span class="time" id="bearClock"></span></div>
+      <div class="bubble" id="bearSpeech">小さくても進んでる。それが一番続くやり方だよ♡</div>
+      <div class="bearwrap" id="bearSvg"></div>
+      <div class="row" style="justify-content:center; gap:10px; padding:6px 0 10px;">
+        <button class="pill pill-soft" onclick="giveSnack()">おやつ</button>
+        <button class="pill pill-white" onclick="toggleScheduleEdit()">じかん</button>
+      </div>
+    </div>
+    <div class="card" id="scheduleEdit" style="display:none">
+      <h2>スケジュールを追加</h2>
+      <div class="formgrid">
+        <input type="text" id="schStart" placeholder="開始 18:00">
+        <input type="text" id="schEnd" placeholder="終了 19:00">
+      </div>
+      <input type="text" id="schTitle" class="mt" placeholder="予定の名前">
+      <button class="pill pill-sky mt" onclick="addSchedule()">追加する</button>
+    </div>
+    <div class="timeline" id="timelineBox"></div>
+    <div class="card">
+      <h2>おやつの記録</h2>
+      <div id="snackLog" class="muted">まだ記録がありません</div>
+    </div>
+  </section>
+
+  <!-- お金 -->
+  <section id="page-money" class="tabpage">
+    <div class="row"><button class="pill pill-white" onclick="moveMonth(-1)">‹</button><h1 class="date grow" style="text-align:center" id="monthLabel"></h1><button class="pill pill-white" onclick="moveMonth(1)">›</button></div>
+    <div class="seg">
+      <button id="mtab-history" class="on" onclick="setMoneyTab('history')">購入履歴</button>
+      <button id="mtab-wallet" onclick="setMoneyTab('wallet')">お財布</button>
+      <button id="mtab-salary" onclick="setMoneyTab('salary')">お給料</button>
+    </div>
+
+    <div id="money-history">
+      <div class="card">
+        <h2 id="monthTotalTitle">今月のおかいもの</h2>
+        <div class="big" id="monthTotal">0円</div>
+        <div class="muted" id="monthTotalSub"></div>
+        <div id="catBars" class="mt"></div>
+      </div>
+      <div class="card">
+        <div class="row"><h2 class="grow">買う予定</h2><button class="pill pill-soft" onclick="togglePlanForm()">＋予定を追加</button></div>
+        <div id="planForm" style="display:none">
+          <input type="text" id="planName" placeholder="買いたいもの">
+          <div class="formgrid">
+            <input type="number" id="planAmount" placeholder="金額">
+            <input type="date" id="planDate">
+            <select id="planCat"></select>
+            <select id="planPay"><option>現金</option><option>カード</option><option>スマホ決済</option><option>チャージ</option></select>
+          </div>
+          <div class="row mt">
+            <label class="muted"><input type="radio" name="planTag" value="絶対ほしい" checked> 絶対ほしい</label>
+            <label class="muted"><input type="radio" name="planTag" value="できたら"> できたら</label>
+          </div>
+          <button class="pill pill-sky mt" onclick="addPlan()">追加する</button>
+        </div>
+        <div id="planList" class="mt"></div>
+      </div>
+      <div class="card">
+        <h2>定期購入</h2>
+        <div class="muted">毎月合計 <b style="color:var(--pink-dark)" id="subTotal">0円</b></div>
+        <div id="subList" class="mt"></div>
+        <div class="formgrid">
+          <input type="text" id="subName" placeholder="名前">
+          <input type="number" id="subAmount" placeholder="金額">
+          <input type="number" id="subDay" placeholder="毎月○日">
+          <button class="pill pill-sky" onclick="addSub()">＋定期登録を追加</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><h2 class="grow">買ったもの</h2><button class="pill pill-sky" onclick="toggleExpForm()">＋手で追加</button></div>
+        <div id="expForm" style="display:none">
+          <input type="text" id="expName" placeholder="品名">
+          <div class="formgrid">
+            <input type="number" id="expAmount" placeholder="金額">
+            <input type="date" id="expDate">
+            <select id="expCat"></select>
+            <select id="expPay"><option>現金</option><option>カード</option><option>スマホ決済</option><option>チャージ</option></select>
+          </div>
+          <button class="pill pill-pink mt" onclick="addExpense()">記録する</button>
+        </div>
+        <div id="expList" class="mt"></div>
+      </div>
+    </div>
+
+    <div id="money-wallet" style="display:none">
+      <div class="bluecard">
+        <div>今つかえるよう（現金）</div>
+        <div class="big" id="usableCash">0円</div>
+        <div style="font-size:12px; opacity:.9" id="usableSub"></div>
+      </div>
+      <div class="card">
+        <h2>現金で買う予定</h2>
+        <div id="cashPlans"></div>
+        <div class="muted mt">カードやスマホ決済で買う予定は、現金が減らないからここでは引いてないよ。</div>
+      </div>
+      <div class="card">
+        <div class="row"><h2 class="grow">チャージ残高</h2><button class="pill pill-soft" onclick="addCharge()">＋チャージ先を追加</button></div>
+        <div id="chargeList"></div>
+      </div>
+      <div class="card">
+        <h2>現金の出入り</h2>
+        <div class="row mb">
+          <button class="pill pill-sky grow" onclick="cashMove()">＋現金の出入り</button>
+          <button class="pill pill-white grow" onclick="reconcile()">数えて合わせる</button>
+        </div>
+        <div id="cashList"></div>
+      </div>
+    </div>
+
+    <div id="money-salary" style="display:none">
+      <div class="card">
+        <h2>お給料の設定</h2>
+        <div class="formgrid">
+          <input type="number" id="salaryAmount" placeholder="給料の手取り">
+          <input type="number" id="salaryDay" placeholder="給料日（毎月○日）">
+          <input type="number" id="savingGoal" placeholder="貯金したい額">
+          <button class="pill pill-sky" onclick="saveSalary()">保存する</button>
+        </div>
+      </div>
+      <div class="bluecard">
+        <div>給料のうち使ってOKな目安</div>
+        <div class="big" id="salaryOk">—</div>
+        <div style="font-size:12px; opacity:.9" id="salarySub"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav">
+  <button id="nav-home" class="on" onclick="setPage('home')">ホーム</button>
+  <button id="nav-bear" onclick="setPage('bear')">しろくま</button>
+  <button id="nav-money" onclick="setPage('money')">お金</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const yen=n=>(n<0?"−":"")+Math.abs(n).toLocaleString()+"円";
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const CATS=[["推し・チケット","#EE6FA0"],["キャラ・グッズ","#B79CED"],["ごはん・スイーツ","#F5A65B"],["服・コスメ","#F6A8C1"],["おでかけ・交通","#7FB8D8"],["くらし・健康","#8FD0A8"],["サブスク・アプリ","#5BC4B8"],["その他","#C9D6DD"]];
+const catColor=c=>(CATS.find(x=>x[0]===c)||CATS[7])[1];
+
+let S=JSON.parse(localStorage.getItem("shirokuma")||"null");
+if(!S){
+  S={
+    todos:[{t:"RIZAPの再配達を手配する（保管期限 12/20）",done:false},{t:"カンフェティのパスワード再設定",done:false}],
+    routines:[{t:"明日の荷物準備",done:false},{t:"スマホ充電",done:false}],
+    deadlines:[{t:"RIZAP再配達の保管期限",d:"2026-12-20"},{t:"スマルナ12シートクーポン期限",d:"2027-01-12"},{t:"JAL310 福岡→羽田 11:00発",d:"2027-02-20"}],
+    schedule:[{s:"18:00",e:"19:00",t:"夜ご飯",memo:""},{s:"19:00",e:"19:20",t:"明日の準備・部屋掃除",memo:""},{s:"19:20",e:"19:50",t:"お風呂",memo:""},{s:"19:50",e:"20:10",t:"スキンケア・ドライヤー",memo:""}],
+    scheduleDone:{}, snacks:[], outfits:[],
+    expenses:[], plans:[], subs:[], charges:[{name:"PayPay",balance:0,entries:[]}],
+    cash:0, cashLog:[], salary:{amount:0,day:25,save:0}
+  };
+  save();
+}
+function save(){localStorage.setItem("shirokuma",JSON.stringify(S));}
+let seg="todo", moneyTab="history", viewMonth=new Date(); viewMonth.setDate(1);
+
+function setPage(p){["home","bear","money"].forEach(x=>{$("page-"+x).classList.toggle("on",x===p);$("nav-"+x).classList.toggle("on",x===p);});window.scrollTo(0,0);}
+function setSeg(s){seg=s;$("segTodo").classList.toggle("on",s==="todo");$("segRoutine").classList.toggle("on",s==="routine");renderTasks();}
+function setMoneyTab(t){moneyTab=t;["history","wallet","salary"].forEach(x=>{$("money-"+x).style.display=x===t?"":"none";$("mtab-"+x).classList.toggle("on",x===t);});renderMoney();}
+
+function renderTasks(){
+  const list=seg==="todo"?S.todos:S.routines;
+  $("taskList").innerHTML=list.map((x,i)=>`<div class="task ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} onchange="toggleTask(${i})"><span class="tlabel grow">${esc(x.t)}</span><button class="del" onclick="delTask(${i})">×</button></div>`).join("")||'<div class="muted">まだありません</div>';
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addTask(){const v=$("taskInput").value.trim();if(!v)return;(seg==="todo"?S.todos:S.routines).push({t:v,done:false});$("taskInput").value="";save();renderTasks();}
+function toggleTask(i){const l=seg==="todo"?S.todos:S.routines;l[i].done=!l[i].done;save();renderTasks();}
+function delTask(i){(seg==="todo"?S.todos:S.routines).splice(i,1);save();renderTasks();}
+
+function renderDeadlines(){
+  const now=new Date(); now.setHours(0,0,0,0);
+  const items=S.deadlines.map(d=>({t:d.t,d:d.d,days:Math.round((new Date(d.d)-now)/86400000)})).filter(x=>x.days>=-1).sort((a,b)=>a.days-b.days);
+  $("nextDeadline").innerHTML=items.length?items.slice(0,3).map(x=>`<div class="row" style="padding:4px 0"><span class="grow" style="color:var(--text)">${esc(x.t)}</span><span class="tag ${x.days<=3?"tag-pink":"tag-soft"}">${x.days===0?"今日":x.days<0?"昨日":"あと"+x.days+"日"}</span></div>`).join(""):"予定はありません";
+}
+
+const WCODE={0:"快晴",1:"晴れ",2:"曇りがち",3:"曇り",45:"霧",48:"霧",51:"小雨",53:"小雨",55:"雨",61:"雨",63:"雨",65:"強い雨",71:"雪",73:"雪",75:"大雪",80:"にわか雨",81:"にわか雨",82:"強いにわか雨",95:"雷雨"};
+let curTemp=null;
+async function loadWeather(){
+  try{
+    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=33.59&longitude=130.40&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m,apparent_temperature&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=2");
+    const w=await r.json();
+    curTemp=Math.round(w.current.temperature_2m);
+    $("weatherBox").innerHTML=`<div class="row"><span class="big">${curTemp}°</span><div><div style="font-weight:800">${WCODE[w.current.weather_code]||""}</div><div class="muted">最高 ${Math.round(w.daily.temperature_2m_max[0])}° / 最低 ${Math.round(w.daily.temperature_2m_min[0])}°</div></div></div><div class="muted mt">風速 ${Math.round(w.current.wind_speed_10m)}km/h ・ 湿度 ${w.current.relative_humidity_2m}% ・ 体感 ${Math.round(w.current.apparent_temperature)}°</div>`;
+    $("weatherTime").textContent="福岡";
+    const nowH=new Date().getHours();
+    let html="";
+    for(let i=nowH;i<nowH+12;i++){const idx=i; if(idx>=w.hourly.time.length)break; html+=`<div class="h">${idx%24}時<b>${Math.round(w.hourly.temperature_2m[idx])}°</b>${w.hourly.precipitation_probability[idx]??0}%</div>`;}
+    $("hourlyBox").innerHTML=html;
+    renderOutfit();
+  }catch(e){$("weatherBox").textContent="天気を取得できませんでした";}
+}
+function renderOutfit(){
+  const t=curTemp??15;
+  const sets=t<=5?[["🧥","厚手コート＋マフラー"],["🧶","ニット＋裏起毛パンツ"],["🧤","ダウンコート＋手袋"]]
+    :t<=12?[["🧥","コート＋ニット"],["🧣","ジャケット＋ストール"],["👖","パーカー＋デニム"]]
+    :t<=18?[["🧥","薄手ジャケット"],["👚","カーディガン＋スカート"],["👕","長袖＋羽織りもの"]]
+    :t<=24?[["👕","半袖＋薄手の羽織り"],["👗","ワンピース"],["👚","ブラウス＋パンツ"]]
+    :[["👕","Tシャツ＋ショートパンツ"],["👗","涼しいワンピース"],["🧢","半袖＋帽子"]];
+  $("outfitBox").innerHTML=sets.map(s=>`<div class="o"><span class="ico">${s[0]}</span>${s[1]}</div>`).join("");
+}
+function recordOutfit(){const v=prompt("今日着た服をメモしてね");if(!v)return;S.outfits.push({d:todayStr(),t:curTemp,memo:v});save();$("outfitLog").textContent="記録しました："+v;}
+function showOutfitLog(){
+  if(curTemp==null){$("outfitLog").textContent="天気を取得してから見てね";return;}
+  const near=S.outfits.filter(o=>o.t!=null&&Math.abs(o.t-curTemp)<=3);
+  $("outfitLog").innerHTML=near.length?near.map(o=>`${o.d}（${o.t}°）${esc(o.memo)}`).join("<br>"):"似た気温の記録はまだありません";
+}
+function renderFortune(){
+  const d=new Date(); const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  const msgs=["小さな一歩が、大きな安心につながる日。","推しの情報チェックが吉。","お財布の見直しにぴったりの日。","早めの行動で余裕が生まれます。","あたたかい飲み物でほっと一息。","忘れ物チェックをすると運気アップ。","新しいコーデに挑戦してみて。"];
+  const stars=1+(seed%5);
+  $("fortuneBox").innerHTML=`<div style="font-size:18px;color:var(--pink-dark)">${"★".repeat(stars)}${"☆".repeat(5-stars)}</div><div class="mt">${msgs[seed%msgs.length]}</div>`;
+}
+
+const BEAR_SVG=`<svg width="190" height="170" viewBox="0 0 190 170"><ellipse cx="95" cy="152" rx="58" ry="10" fill="#DCEBF2"/><circle cx="58" cy="42" r="17" fill="#fff"/><circle cx="132" cy="42" r="17" fill="#fff"/><circle cx="58" cy="42" r="8" fill="#FDEAF1"/><circle cx="132" cy="42" r="8" fill="#FDEAF1"/><ellipse cx="95" cy="105" rx="52" ry="46" fill="#fff"/><circle cx="95" cy="62" r="38" fill="#fff"/><ellipse cx="95" cy="72" rx="15" ry="11" fill="#FFF6F8"/><circle cx="80" cy="58" r="4.5" fill="#3A4A54"/><circle cx="110" cy="58" r="4.5" fill="#3A4A54"/><circle cx="81.5" cy="56.5" r="1.5" fill="#fff"/><circle cx="111.5" cy="56.5" r="1.5" fill="#fff"/><ellipse cx="95" cy="68" rx="5" ry="3.6" fill="#3A4A54"/><path d="M95 72 q0 5 -6 5 M95 72 q0 5 6 5" stroke="#3A4A54" fill="none" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="70" cy="70" rx="7" ry="4.5" fill="#F6A8C1" opacity=".55"/><ellipse cx="120" cy="70" rx="7" ry="4.5" fill="#F6A8C1" opacity=".55"/><ellipse cx="95" cy="112" rx="26" ry="22" fill="#FFF6F8"/><ellipse cx="48" cy="108" rx="11" ry="17" fill="#fff" transform="rotate(18 48 108)"/><ellipse cx="142" cy="108" rx="11" ry="17" fill="#fff" transform="rotate(-18 142 108)"/><ellipse cx="72" cy="148" rx="14" ry="8" fill="#fff"/><ellipse cx="118" cy="148" rx="14" ry="8" fill="#fff"/><path d="M160 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FFD66B"/></svg>`;
+const SPEECHES=["小さくても進んでる。それが一番続くやり方だよ♡","今日もいっしょにがんばろうね","先延ばししそうになったら、まず5分だけやってみよ","お水飲んだ？休憩も大事だよ","チェックできたら、すっきりするよ♡"];
+function renderBear(){
+  $("bearSvg").innerHTML=BEAR_SVG;
+  const d=new Date();
+  $("bearDate").textContent=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
+  $("bearClock").textContent=`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  const nowMin=d.getHours()*60+d.getMinutes();
+  const done=S.scheduleDone[todayStr()]||{};
+  $("timelineBox").innerHTML=S.schedule.map((x,i)=>{
+    const [sh,sm]=x.s.split(":").map(Number), [eh,em]=x.e.split(":").map(Number);
+    const isNow=nowMin>=sh*60+sm&&nowMin<eh*60+em;
+    return `<div class="tl"><div class="tcol ${isNow?"now":""}">${x.s}</div><div class="line ${isNow?"now":""}"></div><div class="card"><div class="row"><button class="checkc ${done[i]?"done":""}" onclick="toggleSched(${i})">${done[i]?"✓":""}</button><div class="grow"><b>${esc(x.t)}</b> ${isNow?'<span class="tag tag-pink">いま</span>':""}<div class="muted">${x.s}〜${x.e}${x.memo?" ・ "+esc(x.memo):""}</div></div><button class="del" onclick="delSched(${i})">×</button></div></div></div>`;
+  }).join("");
+  const todays=S.snacks.filter(s=>s.d===todayStr());
+  $("snackLog").innerHTML=todays.length?todays.map(s=>`${esc(s.t)}`).join("、")+"（今日 "+todays.length+"件）":"まだ記録がありません";
+}
+function toggleSched(i){const k=todayStr();S.scheduleDone[k]=S.scheduleDone[k]||{};S.scheduleDone[k][i]=!S.scheduleDone[k][i];save();renderBear();}
+function delSched(i){S.schedule.splice(i,1);save();renderBear();}
+function toggleScheduleEdit(){const e=$("scheduleEdit");e.style.display=e.style.display==="none"?"":"none";}
+function addSchedule(){const s=$("schStart").value.trim(),e=$("schEnd").value.trim(),t=$("schTitle").value.trim();if(!s||!e||!t)return;S.schedule.push({s,e,t,memo:""});S.schedule.sort((a,b)=>a.s.localeCompare(b.s));save();renderBear();}
+function giveSnack(){const v=prompt("何を食べた？");if(!v)return;S.snacks.push({d:todayStr(),t:v});save();$("bearSpeech").textContent=v+"、おいしいね♡ しろくまにもありがとう！";renderBear();}
+
+function fillCats(){["planCat","expCat"].forEach(id=>{$(id).innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join("");});}
+function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+function moveMonth(n){viewMonth.setMonth(viewMonth.getMonth()+n);renderMoney();}
+function daysLeft(ds){const now=new Date();now.setHours(0,0,0,0);return Math.round((new Date(ds)-now)/86400000);}
+function fmtDate(ds){const d=new Date(ds);return `${d.getMonth()+1}月${d.getDate()}日`;}
+
+function renderMoney(){
+  $("monthLabel").textContent=`${viewMonth.getFullYear()}年${viewMonth.getMonth()+1}月`;
+  const mk=monthKey(viewMonth);
+  const exps=S.expenses.filter(e=>e.d.startsWith(mk));
+  const total=exps.reduce((a,e)=>a+e.amount,0);
+  $("monthTotalTitle").textContent=`${viewMonth.getFullYear()}年${viewMonth.getMonth()+1}月のおかいもの`;
+  $("monthTotal").textContent=yen(total);
+  $("monthTotalSub").textContent=`${exps.length}件・カード・スマホ決済・チャージ・現金ぜんぶ入り`;
+  const byCat={}; exps.forEach(e=>{byCat[e.cat]=byCat[e.cat]||{n:0,sum:0};byCat[e.cat].n++;byCat[e.cat].sum+=e.amount;});
+  const max=Math.max(1,...Object.values(byCat).map(v=>v.sum));
+  $("catBars").innerHTML=CATS.filter(c=>byCat[c[0]]).map(c=>{const v=byCat[c[0]];return `<div class="catrow"><div class="row"><span class="dot" style="background:${c[1]}"></span><span class="grow"><b>${c[0]}</b> <span class="muted">${v.n}件</span></span><b>${yen(v.sum)}</b></div><div class="bar"><i style="width:${v.sum/max*100}%;background:${c[1]}"></i></div></div>`;}).join("")||'<div class="muted">今月の記録はまだありません</div>';
+  // plans
+  $("planList").innerHTML=S.plans.map((p,i)=>`<div class="task"><span class="dot" style="background:${catColor(p.cat)}"></span><div class="grow"><b>${esc(p.name)}</b> <span class="tag ${p.tag==="絶対ほしい"?"tag-pink":"tag-sky"}">${p.tag}</span><div class="muted">${fmtDate(p.date)}・あと${daysLeft(p.date)}日 ・ ${p.cat} ・ ${p.pay}</div></div><b>${yen(p.amount)}</b><button class="pill pill-sky" onclick="buyPlan(${i})">買った！</button><button class="del" onclick="delPlan(${i})">×</button></div>`).join("")||'<div class="muted">買う予定はありません</div>';
+  // subs
+  const subTotal=S.subs.reduce((a,s)=>a+s.amount,0);
+  $("subTotal").textContent=yen(subTotal);
+  $("subList").innerHTML=S.subs.map((s,i)=>`<div class="task"><div class="grow"><b>${esc(s.name)}</b><div class="muted">毎月${s.day}日</div></div><b>${yen(s.amount)}</b><button class="del" onclick="delSub(${i})">×</button></div>`).join("");
+  // expenses by date
+  const byDate={}; exps.slice().sort((a,b)=>b.d.localeCompare(a.d)).forEach(e=>{(byDate[e.d]=byDate[e.d]||[]).push(e);});
+  $("expList").innerHTML=Object.keys(byDate).map(dk=>{const items=byDate[dk];const sum=items.reduce((a,e)=>a+e.amount,0);return `<div class="dateband">${fmtDate(dk)}　${yen(sum)}</div>`+items.map(e=>{const i=S.expenses.indexOf(e);return `<div class="task"><span class="dot" style="background:${catColor(e.cat)}"></span><div class="grow"><b>${esc(e.name)}</b><div class="muted">${e.cat} ・ ${e.pay}</div></div><b>${yen(e.amount)}</b><button class="del" onclick="delExpense(${i})">×</button></div>`;}).join("");}).join("")||'<div class="muted">記録はありません</div>';
+  // wallet
+  const cashPlans=S.plans.filter(p=>p.pay==="現金");
+  const cashPlanSum=cashPlans.reduce((a,p)=>a+p.amount,0);
+  const chargeSum=S.charges.reduce((a,c)=>a+c.balance,0);
+  $("usableCash").textContent=yen(S.cash-cashPlanSum);
+  $("usableSub").textContent=`お財布の中身 ${yen(S.cash)} − 現金で買う予定 ${yen(cashPlanSum)}／チャージ残高と合わせると ${yen(S.cash-cashPlanSum+chargeSum)}`;
+  $("cashPlans").innerHTML=cashPlans.map(p=>`<div class="task"><div class="grow"><b>${esc(p.name)}</b><div class="muted">${fmtDate(p.date)}・あと${daysLeft(p.date)}日</div></div><b>−${yen(p.amount)}</b></div>`).join("")||'<div class="muted">ありません</div>';
+  $("chargeList").innerHTML=S.charges.map((c,i)=>{const planned=S.plans.filter(p=>p.pay==="チャージ").reduce((a,p)=>a+p.amount,0);return `<div class="task"><div class="grow"><b>${esc(c.name)}</b><div class="muted">よゆう ${yen(c.balance-planned)}（残高 ${yen(c.balance)} − チャージで買う予定 ${yen(planned)}）</div></div><button class="pill pill-pink" onclick="chargeMove(${i},1)">チャージする</button><button class="pill pill-soft" onclick="chargeMove(${i},-1)">使う</button></div>`;}).join("");
+  $("cashList").innerHTML=S.cashLog.slice().reverse().slice(0,10).map(c=>`<div class="task"><div class="grow">${esc(c.name)}</div><b style="color:${c.amount>=0?"var(--sky-dark)":"inherit"}">${c.amount>=0?"＋":"−"}${yen(Math.abs(c.amount))}</b></div>`).join("")||'<div class="muted">記録はありません</div>';
+  // salary
+  const sal=S.salary;
+  if(sal.amount>0){
+    const fixed=subTotal; const ok=sal.amount-sal.save-fixed;
+    $("salaryOk").textContent=yen(ok);
+    $("salarySub").textContent=`手取り ${yen(sal.amount)} − 貯金 ${yen(sal.save)} − 定期購入 ${yen(fixed)}（毎月${sal.day}日が給料日）`;
+  } else {$("salaryOk").textContent="—";$("salarySub").textContent="給料を設定すると目安が出ます";}
+}
+function togglePlanForm(){const e=$("planForm");e.style.display=e.style.display==="none"?"":"none";}
+function toggleExpForm(){const e=$("expForm");e.style.display=e.style.display==="none"?"":"none";$("expDate").value=todayStr();}
+function addPlan(){const name=$("planName").value.trim(),amount=+$("planAmount").value,date=$("planDate").value;if(!name||!amount||!date)return;S.plans.push({name,amount,date,cat:$("planCat").value,pay:$("planPay").value,tag:document.querySelector('input[name=planTag]:checked').value});save();renderMoney();}
+function delPlan(i){S.plans.splice(i,1);save();renderMoney();}
+function buyPlan(i){const p=S.plans[i];S.expenses.push({name:p.name,amount:p.amount,d:todayStr(),cat:p.cat,pay:p.pay});if(p.pay==="現金"){S.cash-=p.amount;S.cashLog.push({name:p.name,amount:-p.amount,d:todayStr()});}if(p.pay==="チャージ"&&S.charges[0]){S.charges[0].balance-=p.amount;}S.plans.splice(i,1);save();renderMoney();}
+function addSub(){const name=$("subName").value.trim(),amount=+$("subAmount").value,day=+$("subDay").value;if(!name||!amount)return;S.subs.push({name,amount,day:day||1});save();renderMoney();}
+function delSub(i){S.subs.splice(i,1);save();renderMoney();}
+function addExpense(){const name=$("expName").value.trim(),amount=+$("expAmount").value;if(!name||!amount)return;const pay=$("expPay").value;S.expenses.push({name,amount,d:$("expDate").value||todayStr(),cat:$("expCat").value,pay});if(pay==="現金"){S.cash-=amount;S.cashLog.push({name,amount:-amount,d:todayStr()});}if(pay==="チャージ"&&S.charges[0]){S.charges[0].balance-=amount;}save();renderMoney();}
+function delExpense(i){S.expenses.splice(i,1);save();renderMoney();}
+function addCharge(){const name=prompt("チャージ先の名前（例：Suica）");if(!name)return;S.charges.push({name,balance:0,entries:[]});save();renderMoney();}
+function chargeMove(i,dir){const v=+prompt(dir>0?"チャージする金額":"使う金額");if(!v)return;S.charges[i].balance+=dir*v;if(dir>0){S.cash-=v;S.cashLog.push({name:S.charges[i].name+"にチャージ",amount:-v,d:todayStr()});}save();renderMoney();}
+function cashMove(){const name=prompt("内容（例：お財布に足した）");if(!name)return;const v=+prompt("金額（増えたら正、減ったら負の数）");if(!v)return;S.cash+=v;S.cashLog.push({name,amount:v,d:todayStr()});save();renderMoney();}
+function reconcile(){const v=+prompt("今のお財布の中身を数えて入力してね");if(isNaN(v))return;const diff=v-S.cash;S.cash=v;S.cashLog.push({name:"数えて合わせた調整",amount:diff,d:todayStr()});save();renderMoney();}
+function saveSalary(){S.salary={amount:+$("salaryAmount").value||0,day:+$("salaryDay").value||25,save:+$("savingGoal").value||0};save();renderMoney();}
+
+function renderAll(){
+  const d=new Date();
+  $("todayLabel").textContent=`${d.getMonth()+1}月${d.getDate()}日　${"日月火水木金土"[d.getDay()]}曜日`;
+  $("bearSpeech").textContent=SPEECHES[d.getDate()%SPEECHES.length];
+  renderTasks(); renderDeadlines(); renderFortune(); renderBear(); renderMoney();
+}
+fillCats(); renderAll(); loadWeather();
+setInterval(renderBear,60000);
+</script>
+</body>
+</html>
